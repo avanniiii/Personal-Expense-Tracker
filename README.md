@@ -7,7 +7,8 @@ A small Python command-line application for recording and reviewing personal exp
 - View all saved expenses
 - Calculate the overall expense total
 - View category-wise totals
-- Calculate the total for a selected month
+- View monthly spending reports for a selected month.
+
 
 ## Requirements
 - Python 3.8 or later

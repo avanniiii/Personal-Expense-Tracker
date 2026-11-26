@@ -8,7 +8,6 @@ A small Python command-line application for recording and reviewing personal exp
 - Calculate the overall expense total
 - View category-wise totals
 - Calculate the total for a selected month
-- View total expenses grouped by category.
 
 ## Requirements
 - Python 3.8 or later

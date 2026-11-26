@@ -1,22 +1,46 @@
-# Git Merge Conflict – Record of Work
+# Merge Conflict Resolution Log
 
-This file is a template to complete after performing the merge conflict practical.
+## Project: Personal Expense Tracker
 
-## Conflict setup
-- Branch 1: `feature/category-summary`
-- Branch 2: `feature/monthly-summary`
-- File edited in both branches: `README.md`
-- Conflict area: the Features section
+### Objective
 
-## What happened
-Both branches changed the same section of the README. When the branches were merged, Git could not automatically decide which version to keep and reported a merge conflict.
+To demonstrate Git branching, merging and manual conflict resolution using a Python-based expense tracking application.
 
-## How I resolved it
-1. Opened `README.md` and located the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`).
-2. Combined the useful feature descriptions from both branches.
-3. Removed all conflict markers and saved the file.
-4. Ran the application and unit tests.
-5. Added the resolved file and completed the merge commit.
+### Execution Record
 
-## Reflection
-Complete this section in your own words after taking screenshots of your actual branch changes, conflict, resolution and successful merge. Mention what caused the conflict and what you learned about collaboration using Git.
+| Step | Command | Result |
+|---|---|---|
+| 1 | `git init` | Initialized local repository |
+| 2 | `git add .` and `git commit` | Initial commit created: `1e0e740` |
+| 3 | `git switch -c feature/category-summary` | Created first feature branch |
+| 4 | `git switch main` and `git switch -c feature/monthly-summary` | Created second feature branch |
+| 5 | `git pull origin main` | Successfully performed fast-forward update |
+| 6 | `git merge --no-ff feature/category-summary` | Successful merge: `e256122` |
+| 7 | `git merge feature/monthly-summary` | Merge conflict detected in README.md |
+| 8 | `git status` and `git diff` | Identified conflicting documentation |
+| 9 | Manual editing | Combined both feature descriptions and removed conflict markers |
+| 10 | `git add README.md` | Marked conflict as resolved |
+| 11 | `python3 -m unittest -v` | All six unit tests passed |
+| 12 | `git commit` | Resolution commit created: `03ae7fd` |
+| 13 | `git push origin main` | Final merged project uploaded to GitHub |
+| 14 | `git status` | Working tree clean |
+
+### Cause of Conflict
+
+Both feature branches modified overlapping lines in the Features section of README.md. Git could not automatically combine these changes and therefore reported a merge conflict.
+
+### Final Resolved Features
+
+- Add an expense with date, category, amount and description
+- View all saved expenses
+- Calculate the overall expense total
+- View total expenses grouped by category
+- View monthly spending reports for a selected month
+
+### Testing Results
+
+All six automated unit tests passed after resolving the merge conflict.
+
+### Reflection
+
+This practical demonstrated how Git enables independent development through branching. I learned to identify conflicting changes using Git commands, manually combine useful modifications, and verify the project before committing and pushing the final resolution.
